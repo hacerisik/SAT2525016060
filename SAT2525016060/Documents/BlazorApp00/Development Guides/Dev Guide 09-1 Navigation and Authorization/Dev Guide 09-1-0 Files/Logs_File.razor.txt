@@ -1,0 +1,2 @@
+@* Konum: dosyanın başında, @page direktifinin hemen altı. *@
+@attribute [NavMenuAuthorize("logs_file")]

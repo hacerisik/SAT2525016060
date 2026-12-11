@@ -1,0 +1,25 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using Localization;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
+
+// Konum: builder.Build çağrısından önceki servis kayıtları.
+builder.Services.AddSingleton<LanguageFiles>();
+builder.Services.AddSingleton<JsonLocalizer>();
+builder.Services.AddScoped<LanguageAdministrationService>();
+
+// Konum: builder.Build çağrısından önceki kültür yapılandırması.
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var cultures = CultureInfo.GetCultures(CultureTypes.AllCultures).Where(culture => culture.Name.Length > 0).ToArray();
+    options.DefaultRequestCulture = new("tr");
+    options.SupportedCultures = cultures;
+    options.SupportedUICultures = cultures;
+    options.RequestCultureProviders = [new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider()];
+});
+
+// Konum: UseAuthentication çağrısından önce. Mevcutsa aynı çağrıyı koru.
+app.UseRequestLocalization();
+
+// Konum: app.Run çağrısından önceki endpoint eşlemeleri.
+app.MapJsonLanguageEndpoint();

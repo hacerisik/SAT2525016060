@@ -1,0 +1,17 @@
+@* Konum: dosyanın başındaki @using direktifleri. *@
+@using Localization
+
+@using System.Globalization
+
+@using Microsoft.Extensions.Localization
+
+@using Resources
+
+@using Attributes
+
+@using Enums
+
+@using Extensions
+
+@* Konum: using direktiflerinin altındaki @inject bildirimleri. *@
+@inject IStringLocalizer<ResourceX> LR

@@ -1,0 +1,24 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using IdentityManagement;
+
+// Konum: builder.Build çağrısından önceki servis kayıtları.
+builder.Services.AddScoped<UserAdministrationService>();
+
+builder.Services.AddAuthorization();
+
+// Konum: Mevcut AddIdentityCore ile başlayan Identity kayıt zincirinin yerine.
+builder.Services.AddIdentityCore<ApplicationUser>(options =>
+    {
+        options.SignIn.RequireConfirmedAccount = true;
+        options.User.RequireUniqueEmail = true;
+    })
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddSignInManager()
+    .AddDefaultTokenProviders();
+
+// Konum: UseAntiforgery çağrısının öncesi.
+app.UseAuthentication();
+
+// Konum: UseAuthentication çağrısının hemen sonrası.
+app.UseAuthorization();

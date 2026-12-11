@@ -1,0 +1,7 @@
+Yönerge 04 - Ortak alt bileşenler
+
+Kod ekleri: Yonerge_Dosyalar/NTP_Yonerge_04_XComponents
+
+Adım-01: Sekmeler — Components/XComponents/XTabs içine XTabControl.razor ve XTabPage.razor ekle.
+Adım-02: Stiller — Components/XComponents/XTabs içine XTabControl.razor.css ekle.
+Adım-03: İçe aktarma — _Imports.razor.txt içindeki using direktifini Components/_Imports.razor dosyasına ekle.

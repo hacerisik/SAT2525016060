@@ -1,0 +1,6 @@
+<!-- Konum: Project öğesinin içi. -->
+<ItemGroup>
+  <EmbeddedResource Update="Core/Resources/ResourceX*.resx">
+    <DependentUpon>ResourceX.cs</DependentUpon>
+  </EmbeddedResource>
+</ItemGroup>

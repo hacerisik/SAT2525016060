@@ -1,0 +1,15 @@
+{
+  "id": 20,
+  "group": "Admin",
+  "text": "LanguageFiles",
+  "url": "manage/languages",
+  "icon": "🌐",
+  "color": "#ea868f",
+  "order": 13,
+  "showInMenu": true,
+  "allowAnonymous": false,
+  "roles": [
+    "SystemAdmin"
+  ]
+}
+

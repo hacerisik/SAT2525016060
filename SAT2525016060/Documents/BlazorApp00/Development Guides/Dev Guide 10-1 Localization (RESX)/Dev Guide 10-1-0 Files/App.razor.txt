@@ -1,0 +1,2 @@
+@* Konum: dosyanın başındaki html açılış etiketi. *@
+<html lang="@CultureInfo.CurrentUICulture.Name">

@@ -1,0 +1,18 @@
+Yönerge 02 - Entity Framework
+
+Kod ekleri: Yonerge_Dosyalar/NTP_Yonerge_02_EF
+Terminal: İşletim sistemine uygun _Terminal_Komutlari_Mac.txt, _Terminal_Komutlari_Win_PS.txt veya _Terminal_Komutlari_Win_CMD.txt
+Komut konumu: Proje klasörü (BlazorApp00.csproj dosyasının bulunduğu klasör).
+Mac: Yönerge 01’deki güncel dotnet8.sh dosyası bir üst klasörde bulunmalı ve global dotnet-ef 8.0.24 kurulu olmalı.
+Dosya yerleşimi: Kod eklerinin .txt uzantısını yalnızca belirtilen hedef klasöre yerleştirirken kaldır. Proje içindeki geçici klasörlere .cs/.razor kopyaları koymak bu dosyaların da derlenmesine, aynı sınıfların tekrar tanımlanmasına ve Razor ad alanı hatalarına yol açabilir. EfTable.razor dosyasının hedefi Components/EFComponents klasörüdür.
+
+Adım-01: Okul modelleri — Core/Entities/School içindeki Department.cs ve Student.cs dosyalarını yenile; Course.cs ekle.
+Adım-02: Temel sınıf — Core/Entities/AbstractClasses/BaseEntityCreated.cs dosyasını yenile.
+Adım-03: Veri bağlamı — Core/DbContexts/XDbContext.cs dosyasını yenile.
+Adım-04: İşlem enumu — Core/Enums/Operation.cs dosyasını yenile.
+Adım-05: Migration — Adım-01–04 dosya değişikliklerini tamamladıktan sonra XDbContext için Migrations/XDb altında Migration2 oluştur. Migration1 ve XDbContextModelSnapshot.cs dosyalarını koru; snapshot dosyasının mevcut olması Migration2 oluşturulmasını engellemez. Mac komutu yalnızca Migration2 zaten varsa tekrar eklemeyi atlar.
+Adım-06: Veritabanı — Adım-05 başarılı olduktan sonra SQL Server çalışır durumdayken XDbContext için bekleyen migration değişikliklerini veritabanına uygula. Mac komutu önce yeniden derleyerek yeni Migration2 dosyalarını da derlemeye dahil eder.
+Adım-07: EF sınıfları — Core/EntityFramework içine EfColumn.cs ve EfQuery.cs ekle.
+Adım-08: EF bileşeni — Components/EFComponents içine EfTable.razor ekle.
+Adım-09: EF sayfaları — Components/Pages/School/EF içine EF_Departments.razor ve EF_Students.razor ekle.
+Adım-10: Menü — NavMenu_EF.razor.txt bağlantılarını Components/Layout/NavMenu.razor içine ekle.

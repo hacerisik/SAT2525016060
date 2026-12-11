@@ -1,0 +1,268 @@
+H11 Kontrol Listesi
+Çalışma Klasörü : SAT2525016041
+
+--------------------------------
+
+SAT2525016041
+
+    _DbScripts
+
+        Create_Table_Logs.sql
+
+        Sp_Get_Departments.sql
+
+        Sp_Set_Departments.sql
+
+    _Documents
+
+        H11_Kontrol_Listesi.txt
+
+        NTP_H02_Yonerge_Proje_Olusturma.txt
+
+        NTP_H05_Yonerge_Proje_Yapi.txt
+
+        NTP_H11_Yonerge_Logs.txt
+
+        NTP_H11_Yonerge_Modals.txt
+
+        SAT_H11_Yonerge_Git.txt
+
+    BlazorApp
+
+        Components
+
+            Layout
+
+                NavMenu.razor (bileşen linkleri)
+
+            Pages
+
+                School
+
+                    EF
+
+                        Ef_Departments.razor
+
+                    Departments.razor
+
+                    Departments_Logs_Modals.razor
+
+                Logs_Db.razor
+
+                Logs_File.razor
+
+                Logs_Trigger.razor
+
+            XComponents
+
+                XFilter
+
+                XForm
+
+                XLogs
+
+                XModal
+
+                XPager
+
+                XPageTitle
+
+                XSort
+
+                XTable
+
+        Logs
+
+        Migrations
+
+            AppDb
+
+                ....Migration.cs
+
+                ApplicationDbContextModelSnapshot.cs
+
+            XDb
+
+                XDbContextModelSnapshot
+
+        Models
+
+            Attributes
+
+                Color
+
+                DisplayText
+
+                Symbol
+
+            DbContexts
+
+                XDbContext
+
+            DbModels
+
+                DbFilter
+
+                DbItem
+
+                DbModel
+
+                DbPagination
+
+                DbSetResult
+
+                IDbModel
+
+            DbProviders
+
+                DbProvider
+
+                IDbProvider
+
+            Entities
+
+                AbstractClasses
+
+                    BaseEntityCreated.cs
+
+                Interfaces
+
+                    IBaseEntity.cs
+
+                    IBaseEntityCreated.cs
+
+                School
+
+                    Department.cs
+
+            Enums
+
+                Gender
+
+                Operation
+
+                SortDirection
+
+                UIAction
+
+            Extensions
+
+                EnumExtensions
+
+            FieldDefinitions
+
+                FieldDefinition
+
+                FieldOption
+
+            Helpers
+
+                PropertyInput.cs
+
+                XFormHelper.cs
+
+            Logging
+
+                DbLogger.cs
+
+                FileLogger.cs
+
+                LogDates.cs
+
+                LogEntry.cs
+
+                LogEntryDb.cs
+
+                LogEntryTrigger.cs
+
+                LogReader.cs
+
+                LogService.cs
+
+            Modals
+
+                ModalOptions.cs
+
+                ModalRequest.cs
+
+                ModalResult.cs
+
+                ModalType.cs
+
+            Services
+
+                ModalService.cs
+
+            UnitOfWorks
+
+                IUnitOfWork.cs
+
+                UnitOfWork.cs
+
+        Program.cs
+
+            builder.Services.AddDbContextFactory<XDbContext>(...)
+
+            //UOW, DbProvider, DbModel
+
+            builder.Services.AddScoped<IUnitOfWork>(_ => UnitOfWork.Create(connectionString));
+
+            builder.Services.AddScoped(typeof(IDbProvider<>), typeof(DbProvider<>));
+
+            builder.Services.AddTransient(typeof(IDbModel<>), typeof(DbModel<>));
+
+            //Logging
+
+            builder.Services.AddSingleton<FileLogger>();
+
+            builder.Services.AddScoped<DbLogger>();
+
+            builder.Services.AddScoped<LogService>();
+
+            builder.Services.AddScoped<LogReader>();
+
+            //Modals
+
+            builder.Services.AddScoped<ModalService>();
+
+        appsettings.json
+
+            "DefaultConnection": "Server=localhost,1445;Database=BlazorApp;User Id=sa;Password=Oo_454545;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True"
+
+    .gitignore
+
+--------------------------------
+
+Git
+
+    push
+
+    pull
+
+    collaborate
+
+--------------------------------
+
+MSSQL
+
+    Databases
+
+        BlazorApp
+
+            Tables
+
+                School.Department
+
+                    TR_Department_Logs
+
+            Programlanabilirlik
+
+                School.Sp_Get_Departments
+
+                School.Sp_Set_Departments
+
+--------------------------------
+
+RUN
+
+    Tarayıcıda test işlemi

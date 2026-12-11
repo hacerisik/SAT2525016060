@@ -1,0 +1,2 @@
+@* Konum: mevcut Home.razor içeriğinin altına. *@
+<Home_Operations_Resx />

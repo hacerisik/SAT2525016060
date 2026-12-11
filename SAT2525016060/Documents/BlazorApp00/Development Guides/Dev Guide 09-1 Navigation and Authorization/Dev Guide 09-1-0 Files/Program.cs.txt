@@ -1,0 +1,13 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using Navigation;
+
+using Microsoft.AspNetCore.Authorization;
+
+// Konum: builder.Build çağrısından önceki servis kayıtları.
+builder.Services.AddSingleton<NavMenuService>();
+
+builder.Services.AddSingleton<UserAccessService>();
+
+builder.Services.AddSingleton<IAuthorizationPolicyProvider, NavMenuAuthorizationPolicyProvider>();
+
+builder.Services.AddSingleton<IAuthorizationHandler, NavMenuAuthorizationHandler>();

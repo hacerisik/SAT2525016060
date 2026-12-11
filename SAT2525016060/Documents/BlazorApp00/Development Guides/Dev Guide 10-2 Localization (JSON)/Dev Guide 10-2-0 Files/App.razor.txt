@@ -1,0 +1,2 @@
+@* Konum: Components/App.razor dosyasındaki html açılış etiketinin yerine. *@
+<html lang="@CultureInfo.CurrentUICulture.Name">

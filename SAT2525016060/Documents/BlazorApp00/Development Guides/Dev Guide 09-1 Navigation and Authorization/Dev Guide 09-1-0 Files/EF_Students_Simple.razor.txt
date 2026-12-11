@@ -1,0 +1,2 @@
+@* Konum: @page direktifinin hemen altı. *@
+@attribute [NavMenuAuthorize("ef_students_simple")]

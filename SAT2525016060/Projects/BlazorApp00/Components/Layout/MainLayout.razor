@@ -1,0 +1,41 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page">
+    <input id="sidebar-toggle"
+           type="checkbox"
+           class="sidebar-toggle visually-hidden"
+           aria-controls="app-sidebar" />
+    <div id="app-sidebar"
+         class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <label for="sidebar-toggle"
+                   class="sidebar-button btn btn-sm btn-outline-secondary flex-shrink-0"
+                   title="ToggleMenu">
+                <span aria-hidden="true">☰</span>
+                <span class="visually-hidden">ToggleMenu</span>
+            </label>
+            <div class="d-flex align-items-center gap-2 ms-auto"
+                 style="min-width: 0">
+                <LanguageSelectorResx />
+                <LanguageSelectorJson />
+                <UserMenu />
+            </div>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<XModal />
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
