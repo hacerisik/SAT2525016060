@@ -1,0 +1,32 @@
+Yönerge 01 - Proje oluşturma (Windows PowerShell)
+
+Kod ekleri: Yonerge_Dosyalar/NTP_Yonerge_01_Proje_Olusturma
+Terminal: _Terminal_Komutlari_Win_PS.txt
+
+Adım-01: Çalışma klasörü — Boş klasörü VS Code ile aç; .NET 8 SDK ve SQL Server hazır olsun; Microsoft C# (ms-dotnettools.csharp) eklentisi kurulu ve etkin olsun.
+Adım-02: SDK seçimi — Çalışma klasöründe .NET 8 için global.json oluştur; mevcut dosya varsa koru.
+Adım-03: Proje oluşturma — Terminal ekindeki $ntpProjectName = 'BlazorApp00' satırında harfle başlayan, boşluksuz bir proje adı belirle; atama ve dotnet new komutlarını aynı PowerShell oturumunda çalıştırarak Blazor projesini oluştur.
+Adım-04: Proje klasörü — Aynı terminal oturumunda oluşturulan proje klasörüne geç.
+Adım-05: Yerel EF aracı — Proje klasöründe araç manifesti oluştur ve dotnet-ef 8.0.24 sürümünü proje yereline yükle; dotnet ef --version çıktısında 8.0.24 gör. Sürüm .config/dotnet-tools.json dosyasında tutulur; varsa global EF aracı değişmez.
+Adım-06: VS Code ayarları — BlazorApp00 klasörünün bulunduğu üst çalışma klasörünü VS Code ile aç; .vscode klasörünü burada oluştur. Her dosya için durumuna göre aşağıdaki alternatifi uygula:
+    Dosya yoksa: tasks.json.txt ve launch.json.txt eklerinden eksik olanı son .txt uzantısını kaldırarak .vscode klasörüne yerleştir. Bunlar tam dosya içerikleridir.
+    Dosya varsa: tasks_Ekle.json.txt içindeki nesneyi mevcut tasks.json dosyasının tasks dizisine; launch_Ekle.json.txt içindeki nesneyi mevcut launch.json dosyasının configurations dizisine ekle. Nesnelerin arasına virgül koy; mevcut kayıtları koru. Aynı BlazorApp00 kaydı zaten varsa tekrar eklemek yerine o kaydı güncelle.
+    Ekle örneğindeki derleme görevi mevcut varsayılan derleme görevini değiştirmez. Yapılandırmalar BlazorApp00 adını doğrudan kullanır; inputs anahtarı gerekmez. Proje adını değiştirirsen bu örneklerdeki BlazorApp00 değerlerini de değiştir.
+Adım-07: HTTPS adresi — Properties/launchSettings.json içindeki https profilinin applicationUrl değerini https://localhost:7268;http://localhost:5268 yap.
+Adım-08: HTTPS sertifikası — Geliştirme sertifikasına güven ver.
+Adım-09: Şablon migration — Henüz veritabanına uygulanmamış Data/Migrations klasörünü kaldır.
+Adım-10: Core klasörü — Proje klasöründe Core klasörünü oluştur; sonraki adımlarda belirtilen alt klasörleri bunun altında oluştur.
+Adım-11: Nitelikler — Core/Attributes içine ColorAttribute.cs, DisplayTextAttribute.cs ve SymbolAttribute.cs ekle.
+Adım-12: Arayüzler — Core/Entities/Interfaces içine IBaseEntity.cs, IBaseEntityCreated.cs, IBaseEntityName.cs ve IBaseEntityFirstAndLastName.cs ekle.
+Adım-13: Temel sınıf — Core/Entities/AbstractClasses içine BaseEntityCreated.cs ekle.
+Adım-14: Okul modelleri — Core/Entities/School içine Department.cs ve Student.cs ekle.
+Adım-15: Enumlar — Core/Enums içine Gender.cs ve Operation.cs ekle.
+Adım-16: Uzantılar — Core/Extensions içine EnumExtensions.cs ekle.
+Adım-17: Veri bağlamı — Core/DbContexts içine XDbContext.cs ekle.
+Adım-18: Bağlantı — appsettings.json ekini birleştir; DefaultConnection değerini kendi SQL Server ve veritabanı bilgilerinle doldur.
+Adım-19: Servis kaydı — Program.cs ekindeki using satırlarını başa, XDbContext fabrika kaydını ApplicationDbContext kaydından sonra ekle.
+Adım-20: Kimlik migration — ApplicationDbContext için Migrations/AppDb altında ilk migration dosyalarını oluştur.
+Adım-21: Okul migration — XDbContext için Migrations/XDb altında ilk migration dosyalarını oluştur.
+Adım-22: Kimlik tabloları — ApplicationDbContext migration dosyalarını veritabanına uygula.
+Adım-23: Okul tabloları — XDbContext migration dosyalarını veritabanına uygula.
+Adım-24: Çalıştırma — VS Code içinde BlazorApp00 klasörünün bulunduğu üst çalışma klasörü açıkken Çalıştır ve Hata Ayıkla bölümünden BlazorApp00 yapılandırmasını seç; F5 ile başlat. Proje adı sorulmaz.

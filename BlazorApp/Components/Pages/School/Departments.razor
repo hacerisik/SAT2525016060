@@ -1,0 +1,42 @@
+@page "/departments"
+
+
+<table class="table table-striped">
+
+<tbody>
+    @foreach(var item in dbModel.Items)
+        {
+            <tr>
+                <th>@item.Item.Id</th>
+                <th>@item.Item.Name</th>
+            </tr>
+        }
+    </tbody>
+
+</table>
+
+
+@using DbModels
+@using DbProviders
+@using Entity = Entities.Department
+
+
+@inject IDbModel<Entity> dbModel
+@inject IDbProvider<Entity> dbProvider
+
+
+@code {
+
+    protected override Task OnInitializedAsync()
+    {
+        dbModel.GetProcedure = "School.Sp_Get_Departments";
+        dbModel.SetProcedure = "School.Sp_Set_Departments";
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        await dbProvider.GetItemsAsync(dbModel);
+    }
+
+}
